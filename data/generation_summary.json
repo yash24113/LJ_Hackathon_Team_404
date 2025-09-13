@@ -1,0 +1,10 @@
+{
+  "generation_date": "2025-09-13T13:32:34.665089",
+  "total_records": 26000,
+  "datasets": {
+    "weather": 10000,
+    "soil": 5000,
+    "crop": 8000,
+    "disease": 3000
+  }
+}

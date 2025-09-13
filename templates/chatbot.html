@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Farming Chatbot - कृषि चैटबॉट</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>AI Farming Chatbot</h1>
+                </div>
+                <div class="header-nav">
+                    <nav class="top-nav">
+                        <a href="/" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="home">Home</span>
+                        </a>
+                        <a href="/chatbot" class="nav-item active">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="chat">Chat</span>
+                        </a>
+                        <a href="/disease" class="nav-item">
+                            <i class="fas fa-microscope"></i>
+                            <span data-translate="disease">Disease</span>
+                        </a>
+                        <a href="/offline" class="nav-item">
+                            <i class="fas fa-wifi"></i>
+                            <span data-translate="offline">Offline</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="chat-controls">
+                    <div class="language-selector">
+                        <select id="chat-language-selector" onchange="changeChatLanguage()">
+                            <option value="english">English</option>
+                            <option value="hindi">हिंदी</option>
+                            <option value="gujarati">ગુજરાતી</option>
+                        </select>
+                    </div>
+                    <button class="voice-btn" id="voice-btn" onclick="toggleVoiceInput()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Chat Interface -->
+    <main class="chat-main">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <div class="ai-avatar">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h3>Smart Farming Assistant</h3>
+                            <span class="status">Online</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="clearChat()" title="Clear Chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="action-btn" onclick="downloadChat()" title="Download Chat">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Hello! I'm your Smart Farming Assistant. I can help you with:
+                                <ul>
+                                    <li>Weather predictions and forecasts</li>
+                                    <li>Crop recommendations based on soil and weather</li>
+                                    <li>Plant disease identification and treatment</li>
+                                    <li>Government schemes and benefits</li>
+                                    <li>Market prices and trends</li>
+                                </ul>
+                                How can I assist you today?
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-chat">
+                    <button class="quick-action-btn" onclick="sendQuickMessage('weather')">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span>Weather</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('crop')">
+                        <i class="fas fa-wheat-awn"></i>
+                        <span>Crops</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('disease')">
+                        <i class="fas fa-microscope"></i>
+                        <span>Diseases</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('schemes')">
+                        <i class="fas fa-landmark"></i>
+                        <span>Schemes</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="sendQuickMessage('prices')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Prices</span>
+                    </button>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Ask me about farming..." autocomplete="off">
+                        <button class="send-btn" id="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button class="input-action-btn" onclick="attachImage()" title="Attach Image">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button class="input-action-btn" onclick="attachLocation()" title="Share Location">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="image-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "app": {
+    "debug": true,
+    "host": "0.0.0.0",
+    "port": 5000,
+    "secret_key": "smart_farming_assistant_2024"
+  },
+  "sms": {
+    "enabled": false,
+    "account_sid": "",
+    "auth_token": "",
+    "phone_number": "",
+    "provider": "twilio"
+  },
+  "weather_api": {
+    "enabled": false,
+    "api_key": "",
+    "provider": "openweathermap"
+  },
+  "market_api": {
+    "enabled": false,
+    "api_key": "",
+    "provider": "agmarknet"
+  },
+  "ml_models": {
+    "rainfall_model": "models/rainfall_model.pkl",
+    "temp_model": "models/temp_model.pkl",
+    "crop_model": "models/crop_model.pkl",
+    "disease_model": "models/disease_model.pkl"
+  },
+  "languages": {
+    "supported": ["english", "hindi", "gujarati"],
+    "default": "english"
+  },
+  "features": {
+    "weather_prediction": true,
+    "crop_recommendation": true,
+    "disease_detection": true,
+    "chatbot": true,
+    "offline_mode": true,
+    "sms_service": true,
+    "voice_interface": true
+  },
+  "data": {
+    "weather_data": "data/weather_data.csv",
+    "crop_data": "data/crop_data.csv",
+    "disease_data": "data/disease_data.csv",
+    "soil_data": "data/soil_data.csv"
+  }
+}

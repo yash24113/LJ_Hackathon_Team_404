@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Mode - Smart Farming Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-wifi"></i>
+                    <h1>Offline Mode</h1>
+                </div>
+                <div class="header-nav">
+                    <nav class="top-nav">
+                        <a href="/" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="home">Home</span>
+                        </a>
+                        <a href="/chatbot" class="nav-item">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="chat">Chat</span>
+                        </a>
+                        <a href="/disease" class="nav-item">
+                            <i class="fas fa-microscope"></i>
+                            <span data-translate="disease">Disease</span>
+                        </a>
+                        <a href="/offline" class="nav-item active">
+                            <i class="fas fa-wifi"></i>
+                            <span data-translate="offline">Offline</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="offline-status">
+                    <span class="status-indicator offline"></span>
+                    <span>Offline</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="offline-main">
+        <div class="container">
+            <!-- Offline Hero -->
+            <section class="offline-hero">
+                <div class="offline-icon">
+                    <i class="fas fa-wifi-slash"></i>
+                </div>
+                <h2>You're Currently Offline</h2>
+                <p>Don't worry! You can still access essential farming information and use SMS services.</p>
+            </section>
+
+            <!-- Offline Features -->
+            <section class="offline-features">
+                <h3>Available Offline Features</h3>
+                <div class="offline-grid">
+                    <div class="offline-card">
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Crop Guide</h4>
+                        <p>Access stored crop information and recommendations</p>
+                        <button class="offline-btn" onclick="showCropGuide()">View Guide</button>
+                    </div>
+                    
+                    <div class="offline-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h4>Disease Database</h4>
+                        <p>Browse plant diseases and treatment methods</p>
+                        <button class="offline-btn" onclick="showDiseaseDatabase()">View Database</button>
+                    </div>
+                    
+                    <div class="offline-card">
+                        <div class="card-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h4>Government Schemes</h4>
+                        <p>Information about agricultural schemes and benefits</p>
+                        <button class="offline-btn" onclick="showGovernmentSchemes()">View Schemes</button>
+                    </div>
+                    
+                    <div class="offline-card">
+                        <div class="card-icon">
+                            <i class="fas fa-sms"></i>
+                        </div>
+                        <h4>SMS Service</h4>
+                        <p>Send SMS for weather updates and farming tips</p>
+                        <button class="offline-btn" onclick="showSMSService()">Send SMS</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SMS Service Modal -->
+            <div id="sms-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>SMS Service</h3>
+                        <span class="close" onclick="closeModal('sms-modal')">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form id="sms-form">
+                            <div class="form-group">
+                                <label>Phone Number:</label>
+                                <input type="tel" id="phone-number" placeholder="+91XXXXXXXXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Message Type:</label>
+                                <select id="message-type" required>
+                                    <option value="weather">Weather Update</option>
+                                    <option value="crop-tips">Crop Tips</option>
+                                    <option value="disease-info">Disease Information</option>
+                                    <option value="scheme-info">Government Schemes</option>
+                                    <option value="market-prices">Market Prices</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Language:</label>
+                                <select id="sms-language">
+                                    <option value="english">English</option>
+                                    <option value="hindi">हिंदी</option>
+                                    <option value="gujarati">ગુજરાતી</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Send SMS
+                            </button>
+                        </form>
+                        <div id="sms-result" class="result-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crop Guide Modal -->
+            <div id="crop-guide-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Crop Guide</h3>
+                        <span class="close" onclick="closeModal('crop-guide-modal')">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div id="crop-guide-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disease Database Modal -->
+            <div id="disease-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Disease Database</h3>
+                        <span class="close" onclick="closeModal('disease-modal')">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div id="disease-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government Schemes Modal -->
+            <div id="schemes-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Government Schemes</h3>
+                        <span class="close" onclick="closeModal('schemes-modal')">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div id="schemes-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connection Status -->
+            <section class="connection-status">
+                <div class="status-card">
+                    <h4>Connection Status</h4>
+                    <div class="status-info">
+                        <span class="status-indicator offline"></span>
+                        <span>Currently Offline</span>
+                    </div>
+                    <p>Some features require internet connection. Check your network and try again.</p>
+                    <button class="btn btn-secondary" onclick="checkConnection()">
+                        <i class="fas fa-sync-alt"></i>
+                        Check Connection
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/offline.js') }}"></script>
+</body>
+</html>

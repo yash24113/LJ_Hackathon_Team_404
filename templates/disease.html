@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection - रोग पहचान</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microscope"></i>
+                    <h1>Plant Disease Detection</h1>
+                </div>
+                <div class="header-nav">
+                    <nav class="top-nav">
+                        <a href="/" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="home">Home</span>
+                        </a>
+                        <a href="/chatbot" class="nav-item">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="chat">Chat</span>
+                        </a>
+                        <a href="/disease" class="nav-item active">
+                            <i class="fas fa-microscope"></i>
+                            <span data-translate="disease">Disease</span>
+                        </a>
+                        <a href="/offline" class="nav-item">
+                            <i class="fas fa-wifi"></i>
+                            <span data-translate="offline">Offline</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="language-selector">
+                    <select id="language-selector" onchange="changeLanguage()">
+                        <option value="english">English</option>
+                        <option value="hindi">हिंदी</option>
+                        <option value="gujarati">ગુજરાતી</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="disease-main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="disease-hero">
+                <div class="hero-content">
+                    <h2>AI-Powered Plant Disease Detection</h2>
+                    <p>Upload a photo of your plant and get instant disease identification with treatment recommendations.</p>
+                </div>
+                <div class="hero-image">
+                    <div class="disease-icons">
+                        <div class="disease-icon">
+                            <i class="fas fa-leaf"></i>
+                            <span>Healthy</span>
+                        </div>
+                        <div class="disease-icon">
+                            <i class="fas fa-bug"></i>
+                            <span>Diseased</span>
+                        </div>
+                        <div class="disease-icon">
+                            <i class="fas fa-pills"></i>
+                            <span>Treatment</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Upload Plant Image</h3>
+                            <p>Drag and drop your image here or click to browse</p>
+                            <input type="file" id="image-input" accept="image/*" style="display: none;">
+                            <button class="upload-btn" onclick="document.getElementById('image-input').click()">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="image-preview" id="image-preview" style="display: none;">
+                        <img id="preview-img" src="" alt="Preview">
+                        <div class="preview-actions">
+                            <button class="btn btn-primary" onclick="detectDisease()">
+                                <i class="fas fa-search"></i>
+                                Detect Disease
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearImage()">
+                                <i class="fas fa-times"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <div class="results-container">
+                    <h3>Detection Results</h3>
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="disease-info">
+                                <h4 id="disease-name">Disease Name</h4>
+                                <span class="confidence" id="confidence">Confidence: 95%</span>
+                            </div>
+                            <div class="severity-indicator">
+                                <span class="severity-label">Severity:</span>
+                                <div class="severity-bar">
+                                    <div class="severity-fill" id="severity-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-section">
+                                <h5><i class="fas fa-exclamation-triangle"></i> Symptoms</h5>
+                                <p id="symptoms">Disease symptoms will appear here</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h5><i class="fas fa-pills"></i> Treatment</h5>
+                                <p id="treatment">Treatment recommendations will appear here</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h5><i class="fas fa-shield-alt"></i> Prevention</h5>
+                                <p id="prevention">Prevention measures will appear here</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h5><i class="fas fa-leaf"></i> Natural Remedies</h5>
+                                <p id="natural-remedy">Natural treatment options will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disease Database -->
+            <section class="disease-database">
+                <h3>Common Plant Diseases</h3>
+                <div class="disease-grid" id="disease-grid">
+                    <!-- Disease cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Tips Section -->
+            <section class="tips-section">
+                <h3>Photography Tips for Better Detection</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-camera"></i>
+                        <h4>Good Lighting</h4>
+                        <p>Take photos in natural daylight for better image quality</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-search"></i>
+                        <h4>Focus on Affected Area</h4>
+                        <p>Ensure the diseased part is clearly visible and in focus</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-ruler"></i>
+                        <h4>Proper Distance</h4>
+                        <p>Keep the camera at an appropriate distance to capture details</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-palette"></i>
+                        <h4>Clear Background</h4>
+                        <p>Use a simple background to avoid distractions</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/disease.js') }}"></script>
+</body>
+</html>

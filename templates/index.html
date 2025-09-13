@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI Farming Assistant - कृषि सहायक</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>Smart AI Farming Assistant</h1>
+                </div>
+                <div class="header-nav">
+                    <nav class="top-nav">
+                        <a href="/" class="nav-item active">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="home">Home</span>
+                        </a>
+                        <a href="/chatbot" class="nav-item">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="chat">Chat</span>
+                        </a>
+                        <a href="/disease" class="nav-item">
+                            <i class="fas fa-microscope"></i>
+                            <span data-translate="disease">Disease</span>
+                        </a>
+                        <a href="/offline" class="nav-item">
+                            <i class="fas fa-wifi"></i>
+                            <span data-translate="offline">Offline</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="language-selector">
+                    <select id="language-selector" onchange="changeLanguage()">
+                        <option value="english">English</option>
+                        <option value="hindi">हिंदी</option>
+                        <option value="gujarati">ગુજરાતી</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2 data-translate="hero-title">Your Smart Farming Companion</h2>
+                    <p data-translate="hero-subtitle">Get weather predictions, crop recommendations, disease detection, and government scheme information in your language.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('features')">
+                            <i class="fas fa-rocket"></i>
+                            <span data-translate="get-started">Get Started</span>
+                        </button>
+                        <button class="btn btn-secondary" onclick="openChatbot()">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="chat-now">Chat Now</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-cards">
+                        <div class="card weather-card">
+                            <i class="fas fa-cloud-rain"></i>
+                            <span data-translate="weather">Weather</span>
+                        </div>
+                        <div class="card crop-card">
+                            <i class="fas fa-wheat-awn"></i>
+                            <span data-translate="crops">Crops</span>
+                        </div>
+                        <div class="card disease-card">
+                            <i class="fas fa-microscope"></i>
+                            <span data-translate="diseases">Diseases</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="features">
+                <h2 data-translate="features-title">Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="openWeatherPrediction()">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h3 data-translate="weather-prediction">Weather Prediction</h3>
+                        <p data-translate="weather-desc">Get accurate rainfall and temperature forecasts for your area</p>
+                    </div>
+                    <div class="feature-card" onclick="openCropRecommendation()">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 data-translate="crop-recommendation">Crop Recommendation</h3>
+                        <p data-translate="crop-desc">Get the best crop suggestions based on your soil and weather</p>
+                    </div>
+                    <div class="feature-card" onclick="openDiseaseDetection()">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 data-translate="disease-detection">Disease Detection</h3>
+                        <p data-translate="disease-desc">Identify plant diseases and get treatment recommendations</p>
+                    </div>
+                    <div class="feature-card" onclick="openMarketPrices()">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 data-translate="market-prices">Market Prices</h3>
+                        <p data-translate="market-desc">Check current crop prices and market trends</p>
+                    </div>
+                    <div class="feature-card" onclick="openGovernmentSchemes()">
+                        <div class="feature-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 data-translate="gov-schemes">Government Schemes</h3>
+                        <p data-translate="gov-desc">Learn about available government schemes and benefits</p>
+                    </div>
+                    <div class="feature-card" onclick="openChatbot()">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 data-translate="ai-chatbot">AI Chatbot</h3>
+                        <p data-translate="chatbot-desc">Get instant answers in Hindi, Gujarati, or English</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2 data-translate="quick-actions">Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="openWeatherPrediction()">
+                        <i class="fas fa-cloud-rain"></i>
+                        <span data-translate="check-weather">Check Weather</span>
+                    </button>
+                    <button class="action-btn" onclick="openCropRecommendation()">
+                        <i class="fas fa-wheat-awn"></i>
+                        <span data-translate="recommend-crop">Recommend Crop</span>
+                    </button>
+                    <button class="action-btn" onclick="openDiseaseDetection()">
+                        <i class="fas fa-camera"></i>
+                        <span data-translate="detect-disease">Detect Disease</span>
+                    </button>
+                    <button class="action-btn" onclick="openMarketPrices()">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span data-translate="check-prices">Check Prices</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- Weather Prediction Modal -->
+    <div id="weather-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="weather-prediction">Weather Prediction</h3>
+                <span class="close" onclick="closeModal('weather-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="weather-form">
+                    <div class="form-group">
+                        <label data-translate="soil-type">Soil Type:</label>
+                        <select id="soil-type" required>
+                            <option value="clay_soil" data-translate="clay-soil">Clay Soil</option>
+                            <option value="sandy_soil" data-translate="sandy-soil">Sandy Soil</option>
+                            <option value="loamy_soil" data-translate="loamy-soil">Loamy Soil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="ph-level">pH Level:</label>
+                        <input type="number" id="ph-level" min="1" max="14" step="0.1" value="7.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="humidity">Humidity (%):</label>
+                        <input type="number" id="humidity" min="0" max="100" value="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="sunlight-hours">Sunlight Hours:</label>
+                        <input type="number" id="sunlight-hours" min="0" max="24" value="8" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-magic"></i>
+                        <span data-translate="predict-weather">Predict Weather</span>
+                    </button>
+                </form>
+                <div id="weather-result" class="result-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Recommendation Modal -->
+    <div id="crop-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="crop-recommendation">Crop Recommendation</h3>
+                <span class="close" onclick="closeModal('crop-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="crop-form">
+                    <div class="form-group">
+                        <label data-translate="soil-type">Soil Type:</label>
+                        <select id="crop-soil-type" required>
+                            <option value="clay_soil" data-translate="clay-soil">Clay Soil</option>
+                            <option value="sandy_soil" data-translate="sandy-soil">Sandy Soil</option>
+                            <option value="loamy_soil" data-translate="loamy-soil">Loamy Soil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="rainfall-level">Rainfall Level:</label>
+                        <select id="rainfall-level" required>
+                            <option value="low_rainfall" data-translate="low-rainfall">Low Rainfall</option>
+                            <option value="medium_rainfall" data-translate="medium-rainfall">Medium Rainfall</option>
+                            <option value="high_rainfall" data-translate="high-rainfall">High Rainfall</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="temperature">Temperature (°C):</label>
+                        <input type="number" id="temperature" min="-10" max="50" value="25" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-seedling"></i>
+                        <span data-translate="get-recommendations">Get Recommendations</span>
+                    </button>
+                </form>
+                <div id="crop-result" class="result-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Prices Modal -->
+    <div id="market-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="market-prices">Market Prices</h3>
+                <span class="close" onclick="closeModal('market-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="market-prices-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Government Schemes Modal -->
+    <div id="schemes-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="gov-schemes">Government Schemes</h3>
+                <span class="close" onclick="closeModal('schemes-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="schemes-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-translate="about">About</h4>
+                    <p data-translate="about-desc">Smart AI Farming Assistant helps farmers with weather prediction, crop recommendations, and agricultural guidance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="features">Features</h4>
+                    <ul>
+                        <li data-translate="weather-forecast">Weather Forecast</li>
+                        <li data-translate="crop-suggestions">Crop Suggestions</li>
+                        <li data-translate="disease-detection">Disease Detection</li>
+                        <li data-translate="market-info">Market Information</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="support">Support</h4>
+                    <p data-translate="support-desc">Available in Hindi, Gujarati, and English</p>
+                    <p data-translate="offline-mode">Works offline with SMS support</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart AI Farming Assistant. <span data-translate="all-rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+crop,current_price,unit,previous_price,change_percent,market_trend,season,demand_level
+wheat,2200,quintal,2100,4.76,up,winter,high
+rice,1800,quintal,1850,-2.70,down,monsoon,high
+maize,1900,quintal,1950,-2.56,down,summer,medium
+cotton,6500,quintal,6800,-4.41,down,summer,medium
+sugarcane,315,quintal,310,1.61,up,all_season,high
+millet,2800,quintal,2750,1.82,up,monsoon,low
+soybean,4200,quintal,4100,2.44,up,monsoon,medium
+groundnut,5500,quintal,5400,1.85,up,monsoon,medium
+mustard,4800,quintal,4700,2.13,up,winter,medium
+potato,1200,quintal,1150,4.35,up,winter,high
+tomato,2500,quintal,2400,4.17,up,all_season,high
+onion,1800,quintal,1750,2.86,up,winter,high
+chili,8000,quintal,7800,2.56,up,all_season,medium
+banana,45,dozen,42,7.14,up,all_season,high
+mango,60,kg,55,9.09,up,summer,high
+coconut,25,piece,24,4.17,up,all_season,medium
